@@ -103,5 +103,73 @@ Apabila sudah sukses compile, bisa aktifkan di `common.h` ada baris ini diilangi
 
 Kemudian flash mcu anda. Aktifkan serial monitor di arduino dan bisa dicoba mengirimkan kode gcode, misalnya `G0 X10` dan lihat log nya.
 
+### KontrolBox
+Kontrolbox memakai 1 pin analog untuk digunakan lebih dari 1 tombol. Susunan rangkaiannya adalah sejumlah resistor diseri. Sebelum digunakan harus dikalibrasi dulu dan merubah kode di `karyacontroller.ino`, pertama hilangkan `\\` di 
+
+`    //zprintf(PSTR("Key:%d\n"), fi(key));`
+
+Kemudian flash dan test hasil masing2 tombol, dan masukkan ke program. Angka2 misal 686 ... 688 adalah range nilai ketika tombol tersebut ditekan :
+
+```
+      case 686 ... 688:
+        lkey = 3;
+        kdl = 500;
+        break;
+      case 356 ... 358:
+        lkey = 2;
+        kdl = 500;
+        break;
+      case 0 ... 2:
+        lkey = 1;
+        kdl = 500;
+        break;
+```
+
+Aksi yang dilakukan masing2 tombol ada di baris2 berikutnya:
+
+```
+        if (lkey) {
+          zprintf(PSTR("LKey:%d\n"), fi(lkey));
+          switch (lkey) {
+            case 1:
+              homing();
+              zprintf(PSTR("HOMING\n"));
+              break;
+            case 2:
+              set_temp(180);
+              zprintf(PSTR("HEATING\n"));
+              break;
+```
+
 ## Development
 Masih banyak yang bisa dikembangkan, saya berterima kasih apabila ada yang bisa mbantu .
+
+### Gcode
+Gcode yang diproses:
+- G0 Fast move
+- G1 Extruder move 
+- G4 (not tested)
+- G28 Homing
+- G90 Absolute
+- G91 Relative
+- G92 Set position
+
+- M84 Motor Off
+- M104 Set Temp
+- M105 Get Temp
+- M106 Set Fan
+- M107 Fan Off
+- M109 Wait Temp
+- M114 Get position
+- M119 Get Endstop status
+
+EPROM
+- M205 Get all Eprom (repetier style)
+- M206 Set Eprom
+- M220 Set F_Multiplier
+- M221 Set E_Multiplier
+- M502 Reset Eprom to firmware default
+- M503 Show Eprom
+
+Apabila ada Gcode yang dibutuhkan silahkan hubungi kami, akan kami tambahkan.
+
