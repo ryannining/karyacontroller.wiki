@@ -27,6 +27,12 @@ Masukkan di board manager URL:
 Install ZERO pada board manager. Kemudian download zip dari https://github.com/rogerclarkmelbourne/Arduino_STM32/ dan ekstrak ke folder MyDocuments/Arduino/hardware (buat folder hardware kalo perlu)
 
 ## Boards.h
+
+Update 21-4-2018
+Untuk Limitswitch ada perubahan, dimana arah homing ditentukan nilai eeprom xhome,yhome dan zhome. Apabila nilainya 0, maka tanpa homing di axis ini, apabila 1, maka homing ke arah 0 (minimum), apabila nilai lebih besar dari 1, maka homing ke arah max (misal kalo z naik).
+
+Dan yg awalnya ada xmin_pin , dan teman2nya diganti 1 saja limit_pin, dimana 1 pin dishare untuk semua limit switch.
+
 File ini berisi definisi board-board yang bisa digunakan. Kalau board anda baru/ tidak ada, bisa membuat definisi board sendiri dengan menambahkan:
 ```
 /*
@@ -53,16 +59,8 @@ File ini berisi definisi board-board yang bisa digunakan. Kalau board anda baru/
 #define e0step A3
 
 
-/*#define xmin_pin 0
-  #define xmax_pin 0
-  #define ymin_pin 0
-  #define ymax_pin 0
-  #define zmin_pin 0
-*/
+#define limit_pin A1
 
-#define xmin_pin A1
-#define ymin_pin A0
-#define zmax_pin 13
 #define temp_pin A6 
 #define heater_pin 3
 
