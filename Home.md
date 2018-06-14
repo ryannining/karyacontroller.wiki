@@ -1,5 +1,43 @@
 # KaryaController
 
+
+## Gcode
+
+Gcode yang diproses:
+- `G0 Xnn Ynn Znn Enn` Fast move
+- `G1 Xnn Ynn Znn Enn Svv` Feed move S=laser intensity 0-255
+- `G2` Arc CC move 
+- `G3` Arc CW move 
+- `G4` Dwell / wait move buffer empty
+- `G7 Sdatalen [data encoded]`  Store raster data
+- `G28` Homing
+- `G90` Absolute
+- `G91` Relative
+- `G92` Set position, if no mentioned all be 0
+
+- `M84` Motor Off
+- `M104 Stt` Set Temp to tt
+- `M105` Get Temp
+- `M106 Stt` Set Fan
+- `M107` Fan Off
+- `M109 Stt` Wait Temp to tt temperature
+- `M114` Get position
+- `M119` Get Endstop status
+
+EPROM
+- `M205` Get all Eprom (repetier style)
+- `M206` Set Eprom see result of M205
+- `M220` Set F_Multiplier
+- `M221` Set E_Multiplier
+- `M502` Reset Eprom to firmware default
+- `M503` Show Eprom
+
+WIFI
+- `M504` Show WIFI setting
+- `M206 Pnnn Svvv` Set wifi setting, nnn check result of M504
+
+Apabila ada Gcode yang dibutuhkan silahkan hubungi kami, akan kami tambahkan.
+
 ## Kebutuhan sistem:
 - Arduino IDE
 - USB to TTL kalau memakai STM32
@@ -142,32 +180,4 @@ Aksi yang dilakukan masing2 tombol ada di baris2 berikutnya:
 ## Development
 Masih banyak yang bisa dikembangkan, saya berterima kasih apabila ada yang bisa mbantu .
 
-### Gcode
-Gcode yang diproses:
-- G0 Fast move
-- G1 Extruder move 
-- G4 (not tested)
-- G28 Homing
-- G90 Absolute
-- G91 Relative
-- G92 Set position
-
-- M84 Motor Off
-- M104 Set Temp
-- M105 Get Temp
-- M106 Set Fan
-- M107 Fan Off
-- M109 Wait Temp
-- M114 Get position
-- M119 Get Endstop status
-
-EPROM
-- M205 Get all Eprom (repetier style)
-- M206 Set Eprom
-- M220 Set F_Multiplier
-- M221 Set E_Multiplier
-- M502 Reset Eprom to firmware default
-- M503 Show Eprom
-
-Apabila ada Gcode yang dibutuhkan silahkan hubungi kami, akan kami tambahkan.
 
