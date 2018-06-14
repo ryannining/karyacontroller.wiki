@@ -15,14 +15,21 @@ Gcode yang diproses:
 - `G91` Relative
 - `G92` Set position, if no mentioned all be 0
 
+- `M2` Hard stop
+- `M3 Snn Ptt` Set laser intensity nn 0..255 , 255= full cutting , <254 = constant burn per step for engraving. If tt defined, then pulse laser immediately after wait movebuffer empty.
+- `M5` turn off laser intensity =0
+- `M25` Pause machine, call again to resume.
 - `M84` Motor Off
 - `M104 Stt` Set Temp to tt
 - `M105` Get Temp
 - `M106 Stt` Set Fan
 - `M107` Fan Off
 - `M109 Stt` Wait Temp to tt temperature
+- `M112` Hard stop
 - `M114` Get position
+- `M115` Show firmware
 - `M119` Get Endstop status
+- `M300 Snn Ptt` Servo set to nn, and wait for tt milliseconds 
 
 EPROM
 - `M205` Get all Eprom (repetier style)
@@ -31,9 +38,12 @@ EPROM
 - `M221` Set E_Multiplier
 - `M502` Reset Eprom to firmware default
 - `M503` Show Eprom
+- `M290 Xnn Ynn Znn Enn` Baby stepping, not immediately, need wait until buffer executed
+- `M600` Change filament 
 
 WIFI
 - `M504` Show WIFI setting
+- `M505` Show IP address
 - `M206 Pnnn Svvv` Set wifi setting, nnn check result of M504
 
 Apabila ada Gcode yang dibutuhkan silahkan hubungi kami, akan kami tambahkan.
