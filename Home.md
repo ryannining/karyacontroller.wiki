@@ -44,7 +44,7 @@ EPROM
 WIFI
 - `M504` Show WIFI setting
 - `M505` Show IP address
-- `M206 Pnnn Svvv` Set wifi setting, nnn check result of M504
+- `M206 Pnnn [value]` Set wifi setting, nnn check result of M504, example `M206 P400 [wifi ssid]`
 
 Apabila ada Gcode yang dibutuhkan silahkan hubungi kami, akan kami tambahkan.
 
