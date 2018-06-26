@@ -1,4 +1,4 @@
-## Important
+## Important using Repetier Host
 To work with this firmware you need to activate Ping-Pong communication on the Repetier Host printer settings.
 
 ## EEPROM Settings
