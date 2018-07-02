@@ -33,3 +33,5 @@ To send and receive data using Wifi, open the board ip address using google chro
 
 If your see `Web socket connected` then your machine ready to use.
 To use the machine as 3D printer, just paste the Gcode from your slicer into gcode area and click execute. 
+
+When you want to print without connecting to PC, just connect the USB cable from board to 5V usb adaptor. Or if you want , take out the cable and put the jumper on the board , near 12V DC input, there is VSEL 2x1 header pin, which if jumpered, it will give 5V to the WEMOS, but warning, do not use together with USB to PC, i dont know the effect !
