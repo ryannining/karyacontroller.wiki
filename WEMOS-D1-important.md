@@ -12,3 +12,9 @@ If just move rarely, i think we can ignore the problem, because it will move the
 
 Also, because we don't use Enable pin, the Enable function must be provided using hardware Switch. First it feel weird, but after many time use it, i think its nor problem at all.
 
+================
+
+New LCD support
+![image](https://user-images.githubusercontent.com/11457832/97097652-af378b80-16a5-11eb-8f8e-c77cf1284463.png)
+
+to make LCD work, need https://github.com/ryannining/esp8266-oled-ssd1306
